@@ -1,0 +1,58 @@
+[project]
+name = "course-creation-agent"
+version = "0.1.0"
+description = "A multi-agent system for automated course creation using Google ADK and A2A protocol"
+requires-python = ">=3.10,<3.14"
+authors = [
+    { name = "Your Name", email = "your.email@example.com" }
+]
+dependencies = [
+    "google-adk[extensions]>=1.16.0,<2.0.0",
+    "a2a-sdk~=0.3.9",
+    "fastapi~=0.115.8",
+    "uvicorn~=0.34.0",
+    "google-cloud-logging>=3.12.0,<4.0.0",
+    "google-cloud-aiplatform[evaluation]>=1.0.0",
+    "opentelemetry-exporter-gcp-trace>=1.9.0,<2.0.0",
+    "psycopg2-binary>=2.9.0",
+    "httpx>=0.25.0,<1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+    "nest-asyncio>=1.5.0",
+]
+lint = [
+    "ruff>=0.1.0",
+    "mypy>=1.0.0",
+    "codespell>=2.0.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app", "frontend"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+select = ["E", "F", "W", "I", "C", "B", "UP", "RUF"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disable_error_code = ["misc", "untyped-call"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.codespell]
+skip = "venv,frontend,notebooks"
